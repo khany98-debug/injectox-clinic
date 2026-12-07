@@ -13,7 +13,6 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Injectox Clinic | Refined Aesthetics in Manchester & Salford", template: "%s | Injectox Clinic" },
   description: "Luxury, consultation-led lip filler, facial balancing, skin and laser treatments in Salford, Greater Manchester.",
-  keywords: ["lip filler Manchester", "Russian lips Manchester", "facial balancing Manchester", "aesthetics clinic Salford", "laser hair removal Manchester"],
   alternates: { canonical: "/" },
   openGraph: { title: "Injectox Clinic", description: "Refined aesthetics. Entirely yours.", url: siteUrl, images: [socialImage], locale: "en_GB", type: "website" },
   twitter: { card: "summary_large_image", title: "Injectox Clinic", description: "Refined aesthetics. Entirely yours.", images: [socialImage.url] },

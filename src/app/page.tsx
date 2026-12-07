@@ -11,8 +11,8 @@ import { booking, clinic } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Russian Lip Filler & Laser Hair Removal in Salford",
-  description: "Russian lip filler, facial balancing and laser hair removal in Salford, Greater Manchester. Every injectable treatment is planned and done by Fatima.",
+  title: "Lip Filler & Laser Hair Removal in Salford",
+  description: "Injectox Clinic in Salford offers Russian lip filler, facial balancing and laser hair removal. See treatment prices and book a consultation with Fatima.",
 });
 
 const reasons = [

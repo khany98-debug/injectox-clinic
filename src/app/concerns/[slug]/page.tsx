@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Button, FinalCTA, PageHero } from "@/components/ui";
 import { booking, concernBySlug, concerns, formatPrice, treatmentBySlug } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
+import { BreadcrumbSchema } from "@/components/structured-data";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -46,6 +47,7 @@ export default async function ConcernPage({ params }: Props) {
         <div className="concern-options-cta"><p>Not sure which route is right?</p><Button href={booking.currentDiary} external>Book a consultation</Button></div>
       </section>
       <FinalCTA />
+      <BreadcrumbSchema items={[{ name: "Concerns", path: "/concerns" }, { name: item.title, path: `/concerns/${item.slug}` }]} />
     </>
   );
 }

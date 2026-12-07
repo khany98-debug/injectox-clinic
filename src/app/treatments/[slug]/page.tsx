@@ -19,7 +19,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     "skin-boosters": "Skin Boosters & Profhilo in Salford",
     "filler-dissolving": "Filler Dissolving in Salford & Manchester",
   };
-  return pageMetadata({ title: titles[item.slug] ?? `${item.name} in Salford`, description: `${item.intro} From ${formatPrice(item.price)} at Injectox Clinic, Salford.`, path: `/treatments/${item.slug}` });
+  const descriptions: Record<string, string> = {
+    "russian-lip-filler": "Explore Russian lip filler at Injectox Clinic in Salford. See prices, real results, what to expect at your consultation and aftercare information.",
+    "facial-balancing": "Explore facial balancing at Injectox Clinic in Salford. See which areas can be assessed, treatment prices and what happens at your consultation.",
+    "laser-hair-removal": "Compare face and body laser hair removal prices at Injectox Clinic in Salford. Find out about the patch test, treatment areas and booking.",
+  };
+  return pageMetadata({
+    title: titles[item.slug] ?? `${item.name} in Salford`,
+    description: descriptions[item.slug] ?? `${item.intro} From ${formatPrice(item.price)} at Injectox Clinic, Salford.`,
+    path: `/treatments/${item.slug}`,
+  });
 }
 
 export default async function TreatmentPage({ params }: Props) {

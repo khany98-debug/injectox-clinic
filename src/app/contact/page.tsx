@@ -5,7 +5,7 @@ import { booking } from "@/lib/content";
 import { LocalBusinessSchema } from "@/components/structured-data";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({ title: "Contact Injectox Clinic in Salford", description: "Contact Injectox Clinic or find the Salford clinic serving Greater Manchester.", path: "/contact" });
+export const metadata: Metadata = pageMetadata({ title: "Contact Injectox Clinic in Salford", description: "Find Injectox Clinic inside Skin Clinic MCR, Salford M5 3EZ. Check opening hours, directions and how to book a consultation.", path: "/contact" });
 
 export default function ContactPage() {
   return <>

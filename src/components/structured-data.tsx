@@ -10,6 +10,10 @@ const address = {
   addressCountry: "GB",
 };
 
+function JsonLd({ data }: { data: object }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
+}
+
 export function LocalBusinessSchema() {
   const schema = {
     "@context": "https://schema.org",
@@ -25,25 +29,30 @@ export function LocalBusinessSchema() {
     priceRange: "££",
     openingHoursSpecification: clinic.openingHours.map((hours) => ({
       "@type": "OpeningHoursSpecification",
-    dayOfWeek: `https://schema.org/${hours}`,
+      dayOfWeek: `https://schema.org/${hours}`,
       opens: "12:00",
       closes: "18:00",
     })),
-    aggregateRating: { "@type": "AggregateRating", ratingValue: clinic.rating, reviewCount: clinic.verifiedReviews },
     sameAs: [booking.instagram],
   };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;
+  return <JsonLd data={schema} />;
+}
+
+export function BreadcrumbSchema({ items }: { items: ReadonlyArray<{ name: string; path: string }> }) {
+  return <JsonLd data={{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map(({ name, path }, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      item: new URL(path, siteUrl).href,
+    })),
+  }} />;
 }
 
 export function TreatmentSchema({ treatment }: { treatment: Treatment }) {
-  const breadcrumb = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Treatments", item: `${siteUrl}/treatments` },
-      { "@type": "ListItem", position: 2, name: treatment.name, item: `${siteUrl}/treatments/${treatment.slug}` },
-    ],
-  };
+  const path = `/treatments/${treatment.slug}`;
   const service = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -53,5 +62,5 @@ export function TreatmentSchema({ treatment }: { treatment: Treatment }) {
     areaServed: clinic.areas,
     offers: { "@type": "Offer", priceCurrency: "GBP", price: treatment.price, url: `${siteUrl}/treatments/${treatment.slug}` },
   };
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(service) }} /></>;
+  return <><BreadcrumbSchema items={[{ name: "Treatments", path: "/treatments" }, { name: treatment.name, path }]} /><JsonLd data={service} /></>;
 }
